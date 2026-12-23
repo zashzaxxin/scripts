@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gelbooru Save
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink.user.js
-// @version      0.20
+// @version      0.21
 // @description  Adding a buttons to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -31,22 +31,28 @@ document.getElementById('container').insertAdjacentHTML(
 document.getElementById('container').insertAdjacentHTML(
     'afterbegin', '<div id="posts-list"></div>'
 );
-var posts = GM_getValue('posts', []);
+var posts = GM_getValue('posts', new Set());
 const postList = document.getElementById('posts-list');
 postList.innerHTML = JSON.stringify(posts, null, 2);
 
-GM_addStyle(`.pdf-save { margin-left: 8px; padding: 6px 10px; border: 0; border-radius: 8px;
-  background: #1466b0; color: #fff; font: 600 13px system-ui, sans-serif; }`);
+GM_addStyle(`.post-save  { margin-left: 8px; padding: 6px 10px; border: 0; border-radius: 8px; background: #1466b0; color: #fff; font: 600 13px system-ui, sans-serif; }`);
+GM_addStyle(`.post-saved { margin-left: 8px; padding: 6px 10px; border: 0; border-radius: 8px; background: #b0149d; color: #fff; font: 600 13px system-ui, sans-serif; }`);
 //this is actually closer to a hydrus button ngl-
 //https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event
 //https://developer.mozilla.org/en-US/docs/Web/API/Event
 document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach((link) => {
     const button = document.createElement('button');
-    button.className = 'pdf-save';
-    button.textContent = 'Save';
+    if (posts.has(link.href)) {
+        button.className = 'post-saved';
+        button.textContent = 'saved';
+    } else {
+        button.className = 'post-save';
+        button.textContent = 'Save';
+    };
     button.addEventListener('click', (event) => {
         event.preventDefault();
-        posts.push(link.href);
+        posts.add(link.href);
+
         GM_setValue('posts', posts);
     });
     link.after(button);
