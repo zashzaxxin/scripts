@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gelbooru Save
 // @namespace    https://github.com/zashzaxxin/scripts/blob/1dm/gelbooru-savelink.user.js
-// @version      1.4.2
+// @version      1.4.3
 // @description  Adding a buttons to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -152,7 +152,7 @@ document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach(
             button.textContent = 'Save';
         }
     });
-    link.append(button);
+    link.after(button);
 });
 
 
