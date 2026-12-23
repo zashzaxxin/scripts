@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gelbooru Save
-// @namespace    https://github.com/zashzaxxin/scripts/blob/1dm/gelbooru-savelink.user.js
-// @version      1.4.3
+// @namespace    https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
+// @version      1.4.4
 // @description  Adding a buttons to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
