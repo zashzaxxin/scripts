@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gelbooru Save
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink.user.js
-// @version      0.26.1
+// @version      1.0
 // @description  Adding a buttons to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -107,33 +107,33 @@ GM_addStyle(`.post-saved { margin-left: 8px; padding: 6px 10px; border: 0; borde
 
 document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach((link) => {
     const button = document.createElement('toggle');
-    //if (posts.includes(link.href)) {
-    //    button.className = 'post-saved';
-    //    button.textContent = 'Saved';
-    //    var index = posts.indexOf(link.href);
-    //    button.addEventListener('click', (event) => {
-    //        event.preventDefault();
-    //        posts.splice(index,1);
-    //        GM_setValue('posts', posts);
-    //        button.className = 'post-save';
-    //        button.textContent = 'Save';
-    //    });
-    //} else {
+    if (posts.includes(link.href)) {
+        button.className = 'post-saved';
+        button.textContent = 'Saved';
+    } else {
         button.className = 'post-save';
         button.textContent = 'Save';
-        button.addEventListener('click', (event) => {
-            event.preventDefault();
+    };
+    button.addEventListener('click', (event) => {
+        event.preventDefault();
+
+        if (posts.includes(link.href)) {
+            var index = posts.indexOf(link.href);
+            posts.splice(index,1);
+            GM_setValue('posts', posts);
+        } else {
             posts.push(link.href);
             posts = [...new Set(posts)];
             GM_setValue('posts', posts);
-            button.classList.toggle('post-saved');
-            if (button.classList.contains('post-saved')) {
-                button.textContent = 'Saved';
-            } else {
-                button.textContent = 'Save';
-            }
-        });
-    //};
+        }
+
+        button.classList.toggle('post-saved');
+        if (button.classList.contains('post-saved')) {
+            button.textContent = 'Saved';
+        } else {
+            button.textContent = 'Save';
+        }
+    });
     link.after(button);
 });
 
