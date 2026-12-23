@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gelbooru Save
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink.user.js
-// @version      1.0
+// @version      1.1
 // @description  Adding a buttons to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -36,7 +36,7 @@ const postList = document.getElementById('posts-list');
 postList.innerHTML = JSON.stringify(posts, null, 2);
 
 GM_addStyle(`
-    .post-save {
+    .post {
         margin-left: 8px;
         padding: 6px 10px;
         border: 0;
@@ -45,7 +45,16 @@ GM_addStyle(`
         color: #fff;
         font: 600 13px system-ui, sans-serif;
     }
-    .post-saved {
+    .post.save {
+        margin-left: 8px;
+        padding: 6px 10px;
+        border: 0;
+        border-radius: 8px;
+        background: #1466b0;
+        color: #fff;
+        font: 600 13px system-ui, sans-serif;
+    }
+    .post.saved {
         margin-left: 8px;
         padding: 6px 10px;
         border: 0;
@@ -54,17 +63,14 @@ GM_addStyle(`
         color: #fff;
         font: 600 13px system-ui, sans-serif;
     }
-    .post-save:visited {
-        background: #b0149d;
-    }
-    .post-save:focus {
-        background: #b0149d;
-    }
-    .post {
-        position: relative;
-        display: inline-block;
-        width: 60px;
-        height: 34px;
+    .post.save {
+        margin-left: 8px;
+        padding: 6px 10px;
+        border: 0;
+        border-radius: 8px;
+        background: #1466b0;
+        color: #fff;
+        font: 600 13px system-ui, sans-serif;
     }
 
     .post input {
@@ -127,8 +133,8 @@ document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach(
             GM_setValue('posts', posts);
         }
 
-        button.classList.toggle('post-saved');
-        if (button.classList.contains('post-saved')) {
+        button.classList.toggle('saved');
+        if (button.classList.contains('saved')) {
             button.textContent = 'Saved';
         } else {
             button.textContent = 'Save';
