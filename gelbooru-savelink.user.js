@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gelbooru Save
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink.user.js
-// @version      0.25
+// @version      0.26
 // @description  Adding a buttons to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -61,7 +61,7 @@ document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach(
     if (posts.includes(link.href)) {
         button.className = 'post-saved';
         button.textContent = 'Saved';
-        var index = array.indexOf(link.href);
+        var index = posts.indexOf(link.href);
         button.addEventListener('click', (event) => {
             event.preventDefault();
             posts.splice(index,1);
