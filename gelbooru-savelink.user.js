@@ -3,7 +3,7 @@
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink
 // @downloadURL  https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
 // @updateURL    https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
-// @version      1.5.0
+// @version      1.5.1
 // @description  Adding toggles to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -53,7 +53,7 @@ GM_addStyle(`
         padding: 5px 10px;
         border: 0;
         border-radius: 20px;
-        background-color: rgba(31, 1129, 253, 0.5);
+        background-color: rgba(31, 129, 253, 0.5);
         color: #fff;
         font: 600 13px system-ui, sans-serif;
     }
