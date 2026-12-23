@@ -50,38 +50,15 @@ GM_addStyle(`
         z-index: 1;
     }
     .post {
-        margin-left: 8px;
-        padding: 6px 10px;
+        padding: 3px 5px;
         border: 0;
         border-radius: 20px;
         background: #1466b0;
         color: #fff;
         font: 600 13px system-ui, sans-serif;
     }
-    .post.save {
-        margin-left: 8px;
-        padding: 6px 10px;
-        border: 0;
-        border-radius: 8px;
-        background: #1466b0;
-        color: #fff;
-        font: 600 13px system-ui, sans-serif;
-    }
     .post.saved {
         background: #b0149d;
-    }
-    .post.save {
-        margin-left: 8px;
-        padding: 6px 10px;
-        border: 0;
-        border-radius: 8px;
-        background: #1466b0;
-        color: #fff;
-        font: 600 13px system-ui, sans-serif;
-    }
-
-    .post input {
-        display: none;
     }
 
     .save-icon {
