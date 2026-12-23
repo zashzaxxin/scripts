@@ -3,7 +3,7 @@
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink
 // @downloadURL  https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
 // @updateURL    https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
-// @version      1.5.1
+// @version      1.6.0
 // @description  Adding toggles to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -17,6 +17,11 @@
 //TODO:
 // - [ ] A toggle to save all saved searches into a markdown file, with a list containing said searchs
 // - [ ] If possible, get existing saved searches from Gelbooru. Might need cookies, or use of the API
+// - [ ] make it so that when favouriting, it also adds to the list
+// - [ ] option to add to list without favouriting in the actual post view
+// - [x] Make Links saved remove the tags at the end IF there is any
+// - [ ] Make posts that are already favourited have a different colour border
+// - [ ] 
 
 GM_addStyle('.styled {border: 0; line-height: 2.5; padding: 0 20px; font-size: 1rem; text-align: center; color: white; text-shadow: 1px 1px 1px black; border-radius: 10px; background-color: tomato; background-image: linear-gradient(to top left,rgb(0 0 0 / 0.2),rgb(0 0 0 / 0.2) 30%,transparent);box-shadow:inset 2px 2px 3px rgb(255 255 255 / 0.6),inset -2px -2px 3px rgb(0 0 0 / 0.6);} .styled:hover {background-color: red;} .styled:active {box-shadow: inset -2px -2px 3px rgb(255 255 255 / 0.6), inset 2px 2px 3px rgb(0 0 0 / 0.6);} .divtoggle{display: flex; align-items: center; justify-content: center;}');
 
@@ -96,11 +101,14 @@ GM_addStyle(`
 GM_addStyle(`.post-saved { margin-left: 8px; padding: 6px 10px; border: 0; border-radius: 8px; background: #b0149d; color: #fff; font: 600 13px system-ui, sans-serif; }`);
 
 document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach((link) => {
+    const url  = link.href.split('&tags=');
+    const post = link[0];
+    const tags = link[1]; //this is bound to be undefined if there is no tags.
     const toggle = document.createElement('toggle');
     toggle.classList.add('post');
     toggle.textContent = 'Save';
 
-    if (posts.includes(link.href)) {
+    if (posts.includes(post)) {
         toggle.classList.add('saved');
         toggle.textContent = 'Saved';
     };
@@ -108,12 +116,12 @@ document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach(
     toggle.addEventListener('click', (event) => {
         event.preventDefault();
 
-        if (posts.includes(link.href)) {
-            var index = posts.indexOf(link.href);
+        if (posts.includes(post)) {
+            var index = posts.indexOf(post);
             posts.splice(index,1);
             GM_setValue('posts', posts);
         } else {
-            posts.push(link.href);
+            posts.push(post);
             posts = [...new Set(posts)];
             GM_setValue('posts', posts);
         }
