@@ -16,7 +16,8 @@ document.getElementById('container').insertAdjacentHTML(
 GM_addStyle(`.pdf-save { margin-left: 8px; padding: 6px 10px; border: 0; border-radius: 8px;
   background: #1466b0; color: #fff; font: 600 13px system-ui, sans-serif; }`);
 
-document.querySelectorAll('a[href$=".pdf"]').forEach((link) => {
+//this is actually closer to a hydrus button ngl-
+document.querySelectorAll('a[href$=".jpeg"]').forEach((link) => {
   const button = document.createElement('button');
   button.className = 'pdf-save';
   button.textContent = 'Save';
