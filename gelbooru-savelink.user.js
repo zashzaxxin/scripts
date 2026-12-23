@@ -13,6 +13,8 @@ document.getElementById('container').insertAdjacentHTML(
     'afterbegin', '<div class="divbutton"><button class="styled" type="button">Save Link</button></div>'
   );
 
+document.getElementById('myTopnav').insertAdjacentHTML( 'beforeend', '<a href="index.php?page=wiki&amp;s=list">Wiki</a>');
+
 GM_addStyle(`.pdf-save { margin-left: 8px; padding: 6px 10px; border: 0; border-radius: 8px;
   background: #1466b0; color: #fff; font: 600 13px system-ui, sans-serif; }`);
 
