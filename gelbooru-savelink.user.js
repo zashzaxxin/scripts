@@ -38,6 +38,15 @@ postList.innerHTML = JSON.stringify(posts, null, 2);
 //https://gelbooru.com/gridStyle.css?16h
 //was able to find where the CSS is
 GM_addStyle(`
+    article.thumbnail-preview {
+        position: relative;
+    }
+    article.thumbnail-preview toggle {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        z-index: 1;
+    }
     .post {
         margin-left: 8px;
         padding: 6px 10px;
