@@ -3,7 +3,7 @@
 // @namespace    https://zashzaxxin.net/scripts/1dm/safebooru-savelink.user.js
 // @version      0.2
 // @description  Safebooru buttons to save a link
-// @match        https://*.safebooru.com/*
+// @match        https://*.safebooru.org/*
 // @run-at       document-end
 // @grant        GM_addStyle
 // ==/UserScript==
