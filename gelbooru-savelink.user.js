@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gelbooru Save
-// @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink.user.js
-// @version      1.4
+// @namespace    https://github.com/zashzaxxin/scripts/blob/1dm/gelbooru-savelink.user.js
+// @version      1.4.2
 // @description  Adding a buttons to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -35,6 +35,8 @@ var posts = GM_getValue('posts', []);
 const postList = document.getElementById('posts-list');
 postList.innerHTML = JSON.stringify(posts, null, 2);
 
+//https://gelbooru.com/gridStyle.css?16h
+//was able to find where the CSS is
 GM_addStyle(`
     .post {
         margin-left: 8px;
@@ -141,7 +143,7 @@ document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach(
             button.textContent = 'Save';
         }
     });
-    link.after(button);
+    link.append(button);
 });
 
 
