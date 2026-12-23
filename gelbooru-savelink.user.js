@@ -45,6 +45,15 @@ GM_addStyle(`
         color: #fff;
         font: 600 13px system-ui, sans-serif;
     }
+    .post-saved {
+        margin-left: 8px;
+        padding: 6px 10px;
+        border: 0;
+        border-radius: 8px;
+        background: #b0149d;
+        color: #fff;
+        font: 600 13px system-ui, sans-serif;
+    }
     .post-save:visited {
         background: #b0149d;
     }
@@ -117,6 +126,12 @@ document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach(
             posts.push(link.href);
             posts = [...new Set(posts)];
             GM_setValue('posts', posts);
+            button.classList.toggle('post-saved');
+            if (button.classList.contains('post-saved')) {
+                button.textContent = 'Saved';
+            } else {
+                button.textContent = 'Save';
+            }
         });
     //};
     link.after(button);
