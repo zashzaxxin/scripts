@@ -1,6 +1,8 @@
 // ==UserScript==
 // @name         Gelbooru Save
-// @namespace    https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
+// @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink
+// @downloadURL  https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
+// @updateURL  https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
 // @version      1.4.5
 // @description  Adding toggles to Gelbooru
 // @match        https://*.gelbooru.com/*
