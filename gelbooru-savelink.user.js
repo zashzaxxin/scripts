@@ -2,7 +2,7 @@
 // @name         Gelbooru Save
 // @namespace    https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
 // @version      1.4.4
-// @description  Adding a buttons to Gelbooru
+// @description  Adding toggles to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
 // @grant        GM_addStyle
@@ -13,19 +13,19 @@
 // ==/UserScript==
 
 //TODO:
-// - [ ] A button to save all saved searches into a markdown file, with a list containing said searchs
+// - [ ] A toggle to save all saved searches into a markdown file, with a list containing said searchs
 // - [ ] If possible, get existing saved searches from Gelbooru. Might need cookies, or use of the API
 
-GM_addStyle('.styled {border: 0; line-height: 2.5; padding: 0 20px; font-size: 1rem; text-align: center; color: white; text-shadow: 1px 1px 1px black; border-radius: 10px; background-color: tomato; background-image: linear-gradient(to top left,rgb(0 0 0 / 0.2),rgb(0 0 0 / 0.2) 30%,transparent);box-shadow:inset 2px 2px 3px rgb(255 255 255 / 0.6),inset -2px -2px 3px rgb(0 0 0 / 0.6);} .styled:hover {background-color: red;} .styled:active {box-shadow: inset -2px -2px 3px rgb(255 255 255 / 0.6), inset 2px 2px 3px rgb(0 0 0 / 0.6);} .divbutton{display: flex; align-items: center; justify-content: center;}');
+GM_addStyle('.styled {border: 0; line-height: 2.5; padding: 0 20px; font-size: 1rem; text-align: center; color: white; text-shadow: 1px 1px 1px black; border-radius: 10px; background-color: tomato; background-image: linear-gradient(to top left,rgb(0 0 0 / 0.2),rgb(0 0 0 / 0.2) 30%,transparent);box-shadow:inset 2px 2px 3px rgb(255 255 255 / 0.6),inset -2px -2px 3px rgb(0 0 0 / 0.6);} .styled:hover {background-color: red;} .styled:active {box-shadow: inset -2px -2px 3px rgb(255 255 255 / 0.6), inset 2px 2px 3px rgb(0 0 0 / 0.6);} .divtoggle{display: flex; align-items: center; justify-content: center;}');
 
 //document.getElementById('myTopnav').insertAdjacentHTML( 'beforeend', '<a href="index.php?page=wiki&amp;s=list">Wiki</a>');
 
 //const header = document.querySelector('#container header');
-//header.insertAdjacentHTML( 'beforeend', '<div class="divbutton"><button class="styled" type="button">Save Link</button></div>');
+//header.insertAdjacentHTML( 'beforeend', '<div class="divtoggle"><button class="styled" type="button">Save Link</button></div>');
 
 //Save a search//
 document.getElementById('container').insertAdjacentHTML(
-    'afterbegin', '<div class="divbutton"><button class="styled" type="button">Save Link</button></div>'
+    'afterbegin', '<div class="divtoggle"><button class="styled" type="button">Save Link</button></div>'
 );
 
 document.getElementById('container').insertAdjacentHTML(
@@ -66,13 +66,7 @@ GM_addStyle(`
         font: 600 13px system-ui, sans-serif;
     }
     .post.saved {
-        margin-left: 8px;
-        padding: 6px 10px;
-        border: 0;
-        border-radius: 8px;
         background: #b0149d;
-        color: #fff;
-        font: 600 13px system-ui, sans-serif;
     }
     .post.save {
         margin-left: 8px;
@@ -123,16 +117,16 @@ GM_addStyle(`
 GM_addStyle(`.post-saved { margin-left: 8px; padding: 6px 10px; border: 0; border-radius: 8px; background: #b0149d; color: #fff; font: 600 13px system-ui, sans-serif; }`);
 
 document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach((link) => {
-    const button = document.createElement('toggle');
-    button.classList.add('post');
-    button.textContent = 'Save';
+    const toggle = document.createElement('toggle');
+    toggle.classList.add('post');
+    toggle.textContent = 'Save';
 
     if (posts.includes(link.href)) {
-        button.classList.add('saved');
-        button.textContent = 'Saved';
+        toggle.classList.add('saved');
+        toggle.textContent = 'Saved';
     };
 
-    button.addEventListener('click', (event) => {
+    toggle.addEventListener('click', (event) => {
         event.preventDefault();
 
         if (posts.includes(link.href)) {
@@ -145,14 +139,14 @@ document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach(
             GM_setValue('posts', posts);
         }
 
-        button.classList.toggle('saved');
-        if (button.classList.contains('saved')) {
-            button.textContent = 'Saved';
+        toggle.classList.toggle('saved');
+        if (toggle.classList.contains('saved')) {
+            toggle.textContent = 'Saved';
         } else {
-            button.textContent = 'Save';
+            toggle.textContent = 'Save';
         }
     });
-    link.after(button);
+    link.after(toggle);
 });
 
 
