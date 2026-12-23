@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gelbooru Save
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink.user.js
-// @version      0.23
+// @version      0.25
 // @description  Adding a buttons to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -35,7 +35,23 @@ var posts = GM_getValue('posts', []);
 const postList = document.getElementById('posts-list');
 postList.innerHTML = JSON.stringify(posts, null, 2);
 
-GM_addStyle(`.post-save  { margin-left: 8px; padding: 6px 10px; border: 0; border-radius: 8px; background: #1466b0; color: #fff; font: 600 13px system-ui, sans-serif; }`);
+GM_addStyle(`
+    .post-save {
+        margin-left: 8px;
+        padding: 6px 10px;
+        border: 0;
+        border-radius: 8px;
+        background: #1466b0;
+        color: #fff;
+        font: 600 13px system-ui, sans-serif;
+    }
+    .post-save:visited {
+        background: #b0149d;
+    }
+    .post-save:focus {
+        background: #b0149d;
+    }
+    `);
 GM_addStyle(`.post-saved { margin-left: 8px; padding: 6px 10px; border: 0; border-radius: 8px; background: #b0149d; color: #fff; font: 600 13px system-ui, sans-serif; }`);
 //this is actually closer to a hydrus button ngl-
 //https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event
@@ -44,14 +60,25 @@ document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach(
     const button = document.createElement('button');
     if (posts.includes(link.href)) {
         button.className = 'post-saved';
-        button.textContent = 'saved';
+        button.textContent = 'Saved';
+        var index = array.indexOf(link.href);
+        button.addEventListener('click', (event) => {
+            event.preventDefault();
+            posts.splice(index,1);
+            GM_setValue('posts', posts);
+            button.className = 'post-save';
+            button.textContent = 'Save';
+        });
     } else {
         button.className = 'post-save';
         button.textContent = 'Save';
         button.addEventListener('click', (event) => {
             event.preventDefault();
             posts.push(link.href);
+            posts = [...new Set(posts)];
             GM_setValue('posts', posts);
+            button.className = 'post-saved';
+            button.textContent = 'Saved';
         });
     };
     link.after(button);
