@@ -1,12 +1,15 @@
 // ==UserScript==
 // @name         Gelbooru Save
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink.user.js
-// @version      0.17
+// @version      0.19
 // @description  Adding a buttons to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
 // @grant        GM_addStyle
 // @grant        GM_download
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @grant        GM_log
 // ==/UserScript==
 
 //TODO:
@@ -25,7 +28,12 @@ document.getElementById('container').insertAdjacentHTML(
     'afterbegin', '<div class="divbutton"><button class="styled" type="button">Save Link</button></div>'
 );
 
-posts = GM_getValue('posts', []);
+document.getElementById('container').insertAdjacentHTML(
+    'afterbegin', '<div id="posts-list"></div>'
+);
+var posts = GM_getValue('posts', []);
+const postList = document.getElementById('posts-list');
+postList.innerHTML = JSON.stringify(posts, null, 2);
 
 GM_addStyle(`.pdf-save { margin-left: 8px; padding: 6px 10px; border: 0; border-radius: 8px;
   background: #1466b0; color: #fff; font: 600 13px system-ui, sans-serif; }`);
@@ -42,3 +50,5 @@ document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach(
     });
     link.after(button);
 });
+
+
