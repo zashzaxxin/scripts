@@ -56,6 +56,7 @@ GM_addStyle(`.post-saved { margin-left: 8px; padding: 6px 10px; border: 0; borde
 //this is actually closer to a hydrus button ngl-
 //https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event
 //https://developer.mozilla.org/en-US/docs/Web/API/Event
+//prob could do some function type of stuff
 document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach((link) => {
     const button = document.createElement('button');
     if (posts.includes(link.href)) {
