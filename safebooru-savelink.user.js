@@ -1,17 +1,13 @@
 // ==UserScript==
 // @name         Safebooru Save
 // @namespace    https://zashzaxxin.net/scripts/1dm/safebooru-savelink.user.js
-// @version      0.1
+// @version      0.2
 // @description  Safebooru buttons to save a link
 // @match        https://*.safebooru.com/*
 // @run-at       document-end
 // @grant        GM_addStyle
 // ==/UserScript==
 
-GM_addStyle('.styled {border: 0; line-height: 2.5; padding: 0 20px; font-size: 1rem; text-align: center; color: white; text-shadow: 1px 1px 1px black; border-radius: 10px; background-color: tomato; background-image: linear-gradient(to top left,rgb(0 0 0 / 0.2),rgb(0 0 0 / 0.2) 30%,transparent);box-shadow:inset 2px 2px 3px rgb(255 255 255 / 0.6),inset -2px -2px 3px rgb(0 0 0 / 0.6);} .styled:hover {background-color: red;} .styled:active {box-shadow: inset -2px -2px 3px rgb(255 255 255 / 0.6), inset 2px 2px 3px rgb(0 0 0 / 0.6);} .divbutton{display: flex; align-items: center; justify-content: center;}');
-document.getElementById('container').insertAdjacentHTML(
-    'afterbegin', '<div class="divbutton"><button class="styled" type="button">Save Link</button></div>'
-);
 
 GM_addStyle(`.pdf-save { margin-left: 8px; padding: 6px 10px; border: 0; border-radius: 8px; background: #1466b0; color: #fff; font: 600 13px system-ui, sans-serif; }`);
 
@@ -21,7 +17,6 @@ document.querySelectorAll('a[href*="/index.php?page=post&s=view"]').forEach((lin
   const button = document.createElement('button');
   button.className = 'pdf-save';
   button.textContent = 'save';
-  });
   link.after(button);
 });
 
