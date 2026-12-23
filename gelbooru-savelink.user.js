@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gelbooru Save
 // @namespace    https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
-// @version      1.4.4
+// @version      1.4.5
 // @description  Adding toggles to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -51,7 +51,7 @@ GM_addStyle(`
         margin-left: 8px;
         padding: 6px 10px;
         border: 0;
-        border-radius: 8px;
+        border-radius: 20px;
         background: #1466b0;
         color: #fff;
         font: 600 13px system-ui, sans-serif;
