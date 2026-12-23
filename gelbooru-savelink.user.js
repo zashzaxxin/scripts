@@ -32,7 +32,7 @@ GM_addStyle(`.pdf-save { margin-left: 8px; padding: 6px 10px; border: 0; border-
 //this is actually closer to a hydrus button ngl-
 //https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event
 //https://developer.mozilla.org/en-US/docs/Web/API/Event
-document.querySelectorAll('a[href$=".jpeg"]').forEach((link) => {
+document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach((link) => {
     const button = document.createElement('button');
     button.className = 'pdf-save';
     button.textContent = 'Save';
