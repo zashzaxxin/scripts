@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gelbooru Save
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink.user.js
-// @version      1.3
+// @version      1.4
 // @description  Adding a buttons to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -113,12 +113,14 @@ GM_addStyle(`.post-saved { margin-left: 8px; padding: 6px 10px; border: 0; borde
 
 document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach((link) => {
     const button = document.createElement('toggle');
+    button.classList.add('post');
+    button.textContent = 'Save';
+
     if (posts.includes(link.href)) {
         button.classList.add('saved');
         button.textContent = 'Saved';
     };
-    button.classList.add('post');
-    button.textContent = 'Save';
+
     button.addEventListener('click', (event) => {
         event.preventDefault();
 
