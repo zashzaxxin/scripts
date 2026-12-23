@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gelbooru Save
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink.user.js
-// @version      0.26
+// @version      0.26.1
 // @description  Adding a buttons to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -51,26 +51,65 @@ GM_addStyle(`
     .post-save:focus {
         background: #b0149d;
     }
+    .post {
+        position: relative;
+        display: inline-block;
+        width: 60px;
+        height: 34px;
+    }
+
+    .post input {
+        display: none;
+    }
+
+    .save-icon {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #333;
+        transition: 0.4s;
+        border-radius: 34px;
+    }
+
+    .post-icon:before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 26px;
+        left: 4px;
+        bottom: 4px;
+        background-color: #FFF;
+        transition: 0.4s;
+        border-radius: 50%;
+    }
+
+    input:checked + .post-icon {
+        background-color: #060;
+    }
+
+    input:checked + .post-icon:before {
+        transform: translateX(26px);
+    }
     `);
 GM_addStyle(`.post-saved { margin-left: 8px; padding: 6px 10px; border: 0; border-radius: 8px; background: #b0149d; color: #fff; font: 600 13px system-ui, sans-serif; }`);
-//this is actually closer to a hydrus button ngl-
-//https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event
-//https://developer.mozilla.org/en-US/docs/Web/API/Event
-//prob could do some function type of stuff
+
 document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach((link) => {
-    const button = document.createElement('button');
-    if (posts.includes(link.href)) {
-        button.className = 'post-saved';
-        button.textContent = 'Saved';
-        var index = posts.indexOf(link.href);
-        button.addEventListener('click', (event) => {
-            event.preventDefault();
-            posts.splice(index,1);
-            GM_setValue('posts', posts);
-            button.className = 'post-save';
-            button.textContent = 'Save';
-        });
-    } else {
+    const button = document.createElement('toggle');
+    //if (posts.includes(link.href)) {
+    //    button.className = 'post-saved';
+    //    button.textContent = 'Saved';
+    //    var index = posts.indexOf(link.href);
+    //    button.addEventListener('click', (event) => {
+    //        event.preventDefault();
+    //        posts.splice(index,1);
+    //        GM_setValue('posts', posts);
+    //        button.className = 'post-save';
+    //        button.textContent = 'Save';
+    //    });
+    //} else {
         button.className = 'post-save';
         button.textContent = 'Save';
         button.addEventListener('click', (event) => {
@@ -78,10 +117,8 @@ document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach(
             posts.push(link.href);
             posts = [...new Set(posts)];
             GM_setValue('posts', posts);
-            button.className = 'post-saved';
-            button.textContent = 'Saved';
         });
-    };
+    //};
     link.after(button);
 });
 
