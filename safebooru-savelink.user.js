@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         Gelbooru Save
-// @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink.user.js
-// @version      0.12
-// @description  Adding a button ontop of Gelbooru to save a link
+// @name         Safebooru Save
+// @namespace    https://zashzaxxin.net/scripts/1dm/safebooru-savelink.user.js
+// @version      0.1
+// @description  Safebooru buttons to save a link
 // @match        https://*.safebooru.com/*
 // @run-at       document-end
 // @grant        GM_addStyle
