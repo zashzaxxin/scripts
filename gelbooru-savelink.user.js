@@ -3,7 +3,7 @@
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink
 // @downloadURL  https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
 // @updateURL    https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
-// @version      1.7.1
+// @version      1.7.3
 // @description  Adding toggles to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -45,6 +45,9 @@ GM_addStyle(`
         bottom: 12px;
         right: 12px;
         z-index: 1;
+    }
+    a.saved img {
+        border: 4px dashed darkgreen;
     }
     .post {
         padding: 5px 10px;
@@ -110,6 +113,7 @@ document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach(
     toggle.textContent = 'Save';
 
     if (posts.includes(post)) {
+        link.classList.add('saved');
         toggle.classList.add('saved');
         toggle.textContent = 'Saved';
         visiblePosts.push(post);
@@ -128,6 +132,7 @@ document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach(
             GM_setValue('posts', posts);
         }
 
+        link.classList.toggle('saved');
         toggle.classList.toggle('saved');
         if (toggle.classList.contains('saved')) {
             toggle.textContent = 'Saved';
