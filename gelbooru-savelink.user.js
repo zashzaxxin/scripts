@@ -3,7 +3,7 @@
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink
 // @downloadURL  https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
 // @updateURL    https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
-// @version      1.7.0
+// @version      1.7.1
 // @description  Adding toggles to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -21,7 +21,7 @@
 // - [ ] option to add to list without favouriting in the actual post view
 // - [x] Make Links saved remove the tags at the end IF there is any
 // - [ ] Make posts that are already favourited have a different colour border
-// - [ ] Make it so that the display only shows posts that are... well shown at that moment
+// - [x] Make it so that the display only shows posts that are... well shown at that moment
 // - [ ] 
 // - [ ] 
 
@@ -142,6 +142,6 @@ document.getElementById('container').insertAdjacentHTML(
     'afterbegin', '<div id="posts-list"></div>'
 );
 const postList = document.getElementById('posts-list');
-postList.innerHTML = JSON.stringify(posts, null, 2);
+postList.innerHTML = JSON.stringify(visiblePosts, null, 2);
 
 
