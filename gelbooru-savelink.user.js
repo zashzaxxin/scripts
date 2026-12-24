@@ -3,7 +3,7 @@
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink
 // @downloadURL  https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
 // @updateURL    https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
-// @version      1.6.0
+// @version      1.6.1
 // @description  Adding toggles to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -102,8 +102,8 @@ GM_addStyle(`.post-saved { margin-left: 8px; padding: 6px 10px; border: 0; borde
 
 document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach((link) => {
     const url  = link.href.split('&tags=');
-    const post = link[0];
-    const tags = link[1]; //this is bound to be undefined if there is no tags.
+    const post = url[0];
+    const tags = url[1]; //this is bound to be undefined if there is no tags.
     const toggle = document.createElement('toggle');
     toggle.classList.add('post');
     toggle.textContent = 'Save';
