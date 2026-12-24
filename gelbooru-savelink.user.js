@@ -3,7 +3,7 @@
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink
 // @downloadURL  https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
 // @updateURL    https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
-// @version      1.6.1
+// @version      1.7.0
 // @description  Adding toggles to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -21,8 +21,11 @@
 // - [ ] option to add to list without favouriting in the actual post view
 // - [x] Make Links saved remove the tags at the end IF there is any
 // - [ ] Make posts that are already favourited have a different colour border
+// - [ ] Make it so that the display only shows posts that are... well shown at that moment
+// - [ ] 
 // - [ ] 
 
+////////////STYLE////////////
 GM_addStyle('.styled {border: 0; line-height: 2.5; padding: 0 20px; font-size: 1rem; text-align: center; color: white; text-shadow: 1px 1px 1px black; border-radius: 10px; background-color: tomato; background-image: linear-gradient(to top left,rgb(0 0 0 / 0.2),rgb(0 0 0 / 0.2) 30%,transparent);box-shadow:inset 2px 2px 3px rgb(255 255 255 / 0.6),inset -2px -2px 3px rgb(0 0 0 / 0.6);} .styled:hover {background-color: red;} .styled:active {box-shadow: inset -2px -2px 3px rgb(255 255 255 / 0.6), inset 2px 2px 3px rgb(0 0 0 / 0.6);} .divtoggle{display: flex; align-items: center; justify-content: center;}');
 
 //document.getElementById('myTopnav').insertAdjacentHTML( 'beforeend', '<a href="index.php?page=wiki&amp;s=list">Wiki</a>');
@@ -30,17 +33,6 @@ GM_addStyle('.styled {border: 0; line-height: 2.5; padding: 0 20px; font-size: 1
 //const header = document.querySelector('#container header');
 //header.insertAdjacentHTML( 'beforeend', '<div class="divtoggle"><button class="styled" type="button">Save Link</button></div>');
 
-//Save a search//
-document.getElementById('container').insertAdjacentHTML(
-    'afterbegin', '<div class="divtoggle"><button class="styled" type="button">Save Link</button></div>'
-);
-
-document.getElementById('container').insertAdjacentHTML(
-    'afterbegin', '<div id="posts-list"></div>'
-);
-var posts = GM_getValue('posts', []);
-const postList = document.getElementById('posts-list');
-postList.innerHTML = JSON.stringify(posts, null, 2);
 
 //https://gelbooru.com/gridStyle.css?16h
 //was able to find where the CSS is
@@ -99,6 +91,15 @@ GM_addStyle(`
     }
     `);
 GM_addStyle(`.post-saved { margin-left: 8px; padding: 6px 10px; border: 0; border-radius: 8px; background: #b0149d; color: #fff; font: 600 13px system-ui, sans-serif; }`);
+/////////////////////////////
+
+
+document.getElementById('container').insertAdjacentHTML(
+    'afterbegin', '<div class="divtoggle"><button class="styled" type="button">Save Link</button></div>'
+);
+
+var posts = GM_getValue('posts', []);
+var visiblePosts = [];
 
 document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach((link) => {
     const url  = link.href.split('&tags=');
@@ -111,6 +112,7 @@ document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach(
     if (posts.includes(post)) {
         toggle.classList.add('saved');
         toggle.textContent = 'Saved';
+        visiblePosts.push(post);
     };
 
     toggle.addEventListener('click', (event) => {
@@ -135,5 +137,11 @@ document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach(
     });
     link.after(toggle);
 });
+
+document.getElementById('container').insertAdjacentHTML(
+    'afterbegin', '<div id="posts-list"></div>'
+);
+const postList = document.getElementById('posts-list');
+postList.innerHTML = JSON.stringify(posts, null, 2);
 
 
