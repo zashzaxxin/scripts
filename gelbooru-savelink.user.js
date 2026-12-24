@@ -3,7 +3,7 @@
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink
 // @downloadURL  https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
 // @updateURL    https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
-// @version      1.7.3
+// @version      2.0.0
 // @description  Adding toggles to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -18,9 +18,10 @@
 // - [ ] A toggle to save all saved searches into a markdown file, with a list containing said searchs
 // - [ ] If possible, get existing saved searches from Gelbooru. Might need cookies, or use of the API
 // - [ ] make it so that when favouriting, it also adds to the list
-// - [ ] option to add to list without favouriting in the actual post view
+// - [x] option to add to list without favouriting in the actual post view
 // - [x] Make Links saved remove the tags at the end IF there is any
 // - [ ] Make posts that are already favourited have a different colour border
+// - [x] Make posts that are already saved have a different colour border
 // - [x] Make it so that the display only shows posts that are... well shown at that moment
 // - [ ] 
 // - [ ] 
@@ -36,6 +37,18 @@ GM_addStyle('.styled {border: 0; line-height: 2.5; padding: 0 20px; font-size: 1
 
 //https://gelbooru.com/gridStyle.css?16h
 //was able to find where the CSS is
+GM_addStyle(`
+    scrollebox {
+        position: relative;
+    }
+    scrollebox toggle {
+        position: sticky;
+        right: 0;
+    }
+    section.image-container.saved {
+        border: 4px dashed darkgreen;
+    }
+    `);
 GM_addStyle(`
     article.thumbnail-preview {
         position: relative;
@@ -96,57 +109,103 @@ GM_addStyle(`
 GM_addStyle(`.post-saved { margin-left: 8px; padding: 6px 10px; border: 0; border-radius: 8px; background: #b0149d; color: #fff; font: 600 13px system-ui, sans-serif; }`);
 /////////////////////////////
 
-
-document.getElementById('container').insertAdjacentHTML(
-    'afterbegin', '<div class="divtoggle"><button class="styled" type="button">Save Link</button></div>'
-);
-
 var posts = GM_getValue('posts', []);
 var visiblePosts = [];
 
-document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach((link) => {
-    const url  = link.href.split('&tags=');
-    const post = url[0];
-    const tags = url[1]; //this is bound to be undefined if there is no tags.
+
+function saveToggle(link) { //I might need the usage of passing a function if I wish to abstract this away. Unfortunately, that will have to wait UwU
     const toggle = document.createElement('toggle');
-    toggle.classList.add('post');
-    toggle.textContent = 'Save';
+};
 
-    if (posts.includes(post)) {
-        link.classList.add('saved');
-        toggle.classList.add('saved');
-        toggle.textContent = 'Saved';
-        visiblePosts.push(post);
-    };
+//document.getElementById('container').insertAdjacentHTML(
+//    'afterbegin', '<div class="divtoggle"><button class="styled" type="button">Save Link</button></div>'
+//);
+const fullURL = window.location.href;
+switch(fullURL.split('&s=')[1].split("&")[0]) {
+    case "list": //matches "comment" and "post" lists
+        document.getElementById('container').insertAdjacentHTML(
+            'afterbegin', '<div id="posts-list"></div>'
+        );
+        document.querySelectorAll('a[href*="/index.php?page=post&s=view&id="]').forEach((link) => {
+            const url  = link.href.split('&tags=');
+            const post = url[0];
+            const tags = url[1]; //this is bound to be undefined if there is no tags.
+            const toggle = document.createElement('toggle');
+            toggle.classList.add('post');
+            toggle.textContent = 'Save';
 
-    toggle.addEventListener('click', (event) => {
-        event.preventDefault();
+            if (posts.includes(post)) {
+                link.classList.add('saved');
+                toggle.classList.add('saved');
+                toggle.textContent = 'Saved';
+                visiblePosts.push(post);
+            };
+
+            toggle.addEventListener('click', (event) => {
+                event.preventDefault();
+
+                if (posts.includes(post)) {
+                    var index = posts.indexOf(post);
+                    posts.splice(index,1);
+                    GM_setValue('posts', posts);
+                } else {
+                    posts.push(post);
+                    posts = [...new Set(posts)];
+                    GM_setValue('posts', posts);
+                }
+
+                link.classList.toggle('saved');
+                toggle.classList.toggle('saved');
+                if (toggle.classList.contains('saved')) {
+                    toggle.textContent = 'Saved';
+                } else {
+                    toggle.textContent = 'Save';
+                }
+            });
+            link.after(toggle);
+        });
+        if(fullURL.includes("page=posts")) { //exclude non-post pages like "comment"
+            const postList = document.getElementById('posts-list');
+            postList.innerHTML = JSON.stringify(visiblePosts, null, 2);
+        };
+        break;
+    case "view": //matches single "post" pages
+        const actionBar = document.getElementById('scrollebox');
+        const toggle    = document.createElement('toggle');
+        toggle.classList.add('post');
+        toggle.textContent = 'Save';
+        const url  = fullURL.split('&tags=');
+        const post = url[0];
+        const imageContainer = document.querySelector("section.image-container");
 
         if (posts.includes(post)) {
-            var index = posts.indexOf(post);
-            posts.splice(index,1);
-            GM_setValue('posts', posts);
-        } else {
-            posts.push(post);
-            posts = [...new Set(posts)];
-            GM_setValue('posts', posts);
-        }
-
-        link.classList.toggle('saved');
-        toggle.classList.toggle('saved');
-        if (toggle.classList.contains('saved')) {
+            imageContainer.classList.add('saved');
+            toggle.classList.add('saved');
             toggle.textContent = 'Saved';
-        } else {
-            toggle.textContent = 'Save';
-        }
-    });
-    link.after(toggle);
-});
+        };
+        toggle.addEventListener('click', (event) => {
+            event.preventDefault();
 
-document.getElementById('container').insertAdjacentHTML(
-    'afterbegin', '<div id="posts-list"></div>'
-);
-const postList = document.getElementById('posts-list');
-postList.innerHTML = JSON.stringify(visiblePosts, null, 2);
+            if (posts.includes(post)) {
+                var index = posts.indexOf(post);
+                posts.splice(index,1);
+                GM_setValue('posts', posts);
+            } else {
+                posts.push(post);
+                posts = [...new Set(posts)];
+                GM_setValue('posts', posts);
+            }
+
+            imageContainer.classList.toggle('saved');
+            toggle.classList.toggle('saved');
+            if (toggle.classList.contains('saved')) {
+                toggle.textContent = 'Saved';
+            } else {
+                toggle.textContent = 'Save';
+            }
+        });
+        actionBar.append(toggle);
+        break;
+};
 
 
