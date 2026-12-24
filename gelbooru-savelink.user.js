@@ -3,7 +3,7 @@
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink
 // @downloadURL  https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
 // @updateURL    https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
-// @version      2.0.0
+// @version      2.0.1
 // @description  Adding toggles to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -164,7 +164,7 @@ switch(fullURL.split('&s=')[1].split("&")[0]) {
             });
             link.after(toggle);
         });
-        if(fullURL.includes("page=posts")) { //exclude non-post pages like "comment"
+        if(fullURL.includes("page=post")) { //exclude non-post pages like "comment"
             const postList = document.getElementById('posts-list');
             postList.innerHTML = JSON.stringify(visiblePosts, null, 2);
         };
