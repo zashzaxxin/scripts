@@ -3,7 +3,7 @@
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink
 // @downloadURL  https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
 // @updateURL    https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
-// @version      3.2.3
+// @version      3.2.4
 // @description  Adding toggles to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -67,6 +67,12 @@ GM_addStyle(`
         z-index: 1;
     }
     a.saved {
+        border: 4px dashed darkgreen;
+    }
+    img.saved {
+        border: 4px dashed darkgreen;
+    }
+    .saved {
         border: 4px dashed darkgreen;
     }
     .post {
