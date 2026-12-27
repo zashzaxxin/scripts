@@ -3,7 +3,7 @@
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink
 // @downloadURL  https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
 // @updateURL    https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
-// @version      3.2.0
+// @version      3.2.1
 // @description  Adding toggles to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -132,8 +132,8 @@ function saveToggle(link) { //I might need the usage of passing a function if I 
 //    'afterbegin', '<div class="divtoggle"><button class="styled" type="button">Save Link</button></div>'
 //);
 const fullURL = window.location.href;
-
-switch(fullURL.split('&s=')[1].split("&")[0]) {
+const handler = fullURL.split('&s=')[1].split("&")[0];
+switch(handler) {
     case "view": //matches single "post" pages
         const actionBar = document.getElementById('scrollebox');
         const toggle    = document.createElement('toggle');
@@ -181,8 +181,13 @@ switch(fullURL.split('&s=')[1].split("&")[0]) {
             toggle.classList.add('post');
             toggle.textContent = 'Save';
 
+            let borderElement = link;
+            if ( handler === "view" ) {
+                const borderElement = link.querySelector("img");
+            };
+
             if (posts.includes(post)) {
-                link.classList.add('saved');
+                borderElement.classList.add('saved');
                 toggle.classList.add('saved');
                 toggle.textContent = 'Saved';
                 visiblePosts.push(post);
@@ -201,7 +206,7 @@ switch(fullURL.split('&s=')[1].split("&")[0]) {
                     GM_setValue('posts', posts);
                 }
 
-                link.classList.toggle('saved');
+                borderElement.classList.toggle('saved');
                 toggle.classList.toggle('saved');
                 if (toggle.classList.contains('saved')) {
                     toggle.textContent = 'Saved';
