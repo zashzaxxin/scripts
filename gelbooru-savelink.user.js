@@ -3,7 +3,7 @@
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink
 // @downloadURL  https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
 // @updateURL    https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
-// @version      3.0.0
+// @version      3.1.0
 // @description  Adding toggles to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -54,7 +54,7 @@ GM_addStyle(`
     }
     `);
 GM_addStyle(`
-    article.thumbnail-preview img {
+    article.thumbnail-preview {
         position: relative;
     }
     article.thumbnail-preview toggle {
@@ -63,7 +63,7 @@ GM_addStyle(`
         right: 12px;
         z-index: 1;
     }
-    a.saved img {
+    a.saved {
         border: 4px dashed darkgreen;
     }
     .post {
@@ -129,9 +129,7 @@ function saveToggle(link) { //I might need the usage of passing a function if I 
 //    'afterbegin', '<div class="divtoggle"><button class="styled" type="button">Save Link</button></div>'
 //);
 const fullURL = window.location.href;
-document.getElementById('container').insertAdjacentHTML(
-    'afterbegin', '<div id="posts-list"></div>'
-);
+
 switch(fullURL.split('&s=')[1].split("&")[0]) {
     case "view": //matches single "post" pages
         const actionBar = document.getElementById('scrollebox');
@@ -140,7 +138,7 @@ switch(fullURL.split('&s=')[1].split("&")[0]) {
         toggle.textContent = 'Save';
         const url  = fullURL.split('&tags=');
         const post = url[0];
-        const mediaContainer = document.querySelector("section.image-container, video.gelcomVideoPlayer");
+        const mediaContainer = document.querySelector("section.image-container, #gelcomVideoPlayer");
 
         if (posts.includes(post)) {
             mediaContainer.classList.add('saved');
@@ -210,6 +208,9 @@ switch(fullURL.split('&s=')[1].split("&")[0]) {
             link.after(toggle);
         });
         if(fullURL.includes("page=post")) { //exclude non-post pages like "comment"
+            document.getElementById('container').insertAdjacentHTML(
+              'afterbegin', '<div id="posts-list"></div>'
+            );
             const postList = document.getElementById('posts-list');
             postList.innerHTML = JSON.stringify(visiblePosts, null, 2);
         };
