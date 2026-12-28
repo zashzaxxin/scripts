@@ -3,7 +3,7 @@
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink
 // @downloadURL  https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
 // @updateURL    https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
-// @version      3.2.4
+// @version      3.2.5
 // @description  Adding toggles to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -61,6 +61,12 @@ GM_addStyle(`
         position: relative;
     }
     article.thumbnail-preview toggle {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        z-index: 1;
+    }
+    toggle {
         position: absolute;
         bottom: 12px;
         right: 12px;
