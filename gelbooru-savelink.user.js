@@ -3,7 +3,7 @@
 // @namespace    https://zashzaxxin.net/scripts/1dm/gelbooru-savelink
 // @downloadURL  https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
 // @updateURL    https://raw.githubusercontent.com/zashzaxxin/scripts/refs/heads/1dm/gelbooru-savelink.user.js
-// @version      3.2.5
+// @version      3.2.6
 // @description  Adding toggles to Gelbooru
 // @match        https://*.gelbooru.com/*
 // @run-at       document-end
@@ -23,8 +23,8 @@
 // - [ ] Make posts that are already favourited have a different colour border
 // - [x] Make posts that are already saved have a different colour border
 // - [x] Make it so that the display only shows posts that are... well shown at that moment
-// - [ ] Save for the small image options at the bottom ya
-// - [ ] Make it so taht videos actually... work T~T
+// - [x] Save for the small image options at the bottom ya
+// - [x] Make it so taht videos actually... work T~T
 // - [ ]
 //
 
@@ -61,12 +61,6 @@ GM_addStyle(`
         position: relative;
     }
     article.thumbnail-preview toggle {
-        position: absolute;
-        bottom: 12px;
-        right: 12px;
-        z-index: 1;
-    }
-    toggle {
         position: absolute;
         bottom: 12px;
         right: 12px;
@@ -128,10 +122,11 @@ GM_addStyle(`
 GM_addStyle(`.post-saved { margin-left: 8px; padding: 6px 10px; border: 0; border-radius: 8px; background: #b0149d; color: #fff; font: 600 13px system-ui, sans-serif; }`);
 /////////////////////////////
 
-var posts = GM_getValue('posts', []);
-var pages = GM_getValue('pages', []);
-var visiblePosts = [];
+var posts   = GM_getValue('posts', []);
+var pages   = GM_getValue('pages', []);
+var currentPosts = [];
 
+var _posts  = GM_getValue('posts', []);
 
 //for a function to create a toggle, it needs to have access to:
 // - the container that will host the anchor AND the toggle
@@ -202,7 +197,7 @@ switch(handler) {
                 borderElement.classList.add('saved');
                 toggle.classList.add('saved');
                 toggle.textContent = 'Saved';
-                visiblePosts.push(post);
+                currentPosts.push(post);
             };
 
             toggle.addEventListener('click', (event) => {
@@ -213,6 +208,7 @@ switch(handler) {
                     posts.splice(index,1);
                     GM_setValue('posts', posts);
                 } else {
+                    const date = new Date().toISOString();
                     posts.push(post);
                     posts = [...new Set(posts)];
                     GM_setValue('posts', posts);
@@ -232,8 +228,9 @@ switch(handler) {
             document.getElementById('container').insertAdjacentHTML(
               'afterbegin', '<div id="posts-list"></div>'
             );
+            
             const postList = document.getElementById('posts-list');
-            postList.innerHTML = JSON.stringify(visiblePosts, null, 2);
+            postList.innerHTML = JSON.stringify(currentPosts, null, 2);
         };
         break;
 };
